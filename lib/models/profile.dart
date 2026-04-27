@@ -4,7 +4,10 @@ class Profile {
   final String dogName;
   final String color;
   final String difficulty;
-  final double weight; // kg
+  final double weight;
+  final int points;
+  final List<String> ownedItems;
+  final Map<String, String> equippedItems; // slot → itemId
 
   const Profile({
     required this.userName,
@@ -13,6 +16,9 @@ class Profile {
     required this.color,
     required this.difficulty,
     this.weight = 65.0,
+    this.points = 0,
+    this.ownedItems = const [],
+    this.equippedItems = const {},
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
@@ -22,6 +28,14 @@ class Profile {
         color: json['color'] as String,
         difficulty: json['difficulty'] as String,
         weight: (json['weight'] as num?)?.toDouble() ?? 65.0,
+        points: (json['points'] as int?) ?? 0,
+        ownedItems: (json['ownedItems'] as List<dynamic>?)
+                ?.map((e) => e as String)
+                .toList() ??
+            [],
+        equippedItems: (json['equippedItems'] as Map<String, dynamic>?)
+                ?.map((k, v) => MapEntry(k, v as String)) ??
+            {},
       );
 
   Map<String, dynamic> toJson() => {
@@ -31,9 +45,11 @@ class Profile {
         'color': color,
         'difficulty': difficulty,
         'weight': weight,
+        'points': points,
+        'ownedItems': ownedItems,
+        'equippedItems': equippedItems,
       };
 
-  // MET 값 (METs of Physical Activities)
   double get met {
     switch (difficulty) {
       case 'walk':
@@ -49,4 +65,21 @@ class Profile {
 
   int calcCalories(int elapsedSeconds) =>
       (met * weight * (elapsedSeconds / 3600)).round();
+
+  Profile copyWith({
+    int? points,
+    List<String>? ownedItems,
+    Map<String, String>? equippedItems,
+  }) =>
+      Profile(
+        userName: userName,
+        breed: breed,
+        dogName: dogName,
+        color: color,
+        difficulty: difficulty,
+        weight: weight,
+        points: points ?? this.points,
+        ownedItems: ownedItems ?? this.ownedItems,
+        equippedItems: equippedItems ?? this.equippedItems,
+      );
 }

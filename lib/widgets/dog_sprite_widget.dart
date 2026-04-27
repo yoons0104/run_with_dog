@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import '../models/shop_item.dart';
 
 class DogSpriteWidget extends StatefulWidget {
   final List<String> frames;
   final double fps;
   final double size;
+  final Map<String, String> equippedItems; // slot → itemId
 
   const DogSpriteWidget({
     super.key,
     required this.frames,
     this.fps = 8,
     this.size = 96,
+    this.equippedItems = const {},
   });
 
   @override
@@ -65,11 +68,35 @@ class _DogSpriteWidgetState extends State<DogSpriteWidget>
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      widget.frames[_frameIndex],
-      width: widget.size,
-      height: widget.size,
-      filterQuality: FilterQuality.none,
+    final s = widget.size;
+    return SizedBox(
+      width: s,
+      height: s,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // 강아지 스프라이트
+          Image.asset(
+            widget.frames[_frameIndex],
+            width: s,
+            height: s,
+            filterQuality: FilterQuality.none,
+          ),
+          // 장착 아이템 오버레이
+          ...widget.equippedItems.entries.map((e) {
+            final item = ShopItems.findById(e.value);
+            if (item == null) return const SizedBox.shrink();
+            return Positioned(
+              top: s * item.offsetTop,
+              left: s * item.offsetLeft,
+              child: Text(
+                item.emoji,
+                style: TextStyle(fontSize: s * item.emojiScale),
+              ),
+            );
+          }),
+        ],
+      ),
     );
   }
 }

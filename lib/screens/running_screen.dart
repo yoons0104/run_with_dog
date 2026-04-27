@@ -14,6 +14,7 @@ import '../widgets/dog_sprite_widget.dart';
 import '../widgets/background_scene.dart';
 import 'summary_screen.dart';
 import 'history_screen.dart';
+import 'shop_screen.dart';
 
 const _kBg = Color(0xFF0f1923);
 const _kYellow = Color(0xFFf0c040);
@@ -373,7 +374,12 @@ class _RunningScreenState extends State<RunningScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          DogSpriteWidget(frames: frames, fps: fps, size: 160),
+          DogSpriteWidget(
+            frames: frames,
+            fps: fps,
+            size: 160,
+            equippedItems: widget.profile.equippedItems,
+          ),
           if (_status == _Status.idle)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -497,6 +503,35 @@ class _RunningScreenState extends State<RunningScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: Row(
                     children: [
+                      // 샵 버튼 (idle 상태에만)
+                      if (_status == _Status.idle) ...[
+                        GestureDetector(
+                          onTap: () async {
+                            await Navigator.push<Profile>(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    ShopScreen(profile: widget.profile),
+                              ),
+                            );
+                            if (mounted) setState(() {});
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.black54,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Text('🛍️ 샵',
+                                style: TextStyle(
+                                    color: _kYellow,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
                       // 지도 토글
                       GestureDetector(
                         onTap: () {
