@@ -65,6 +65,23 @@ flutter:
   assets:
     - assets/sprites/golden_retriever/running/
     - assets/sprites/golden_retriever/idle/
+    # 색상 변형 (완료된 것만)
+    - assets/sprites/golden_retriever_dark_gold/running/
+    - assets/sprites/golden_retriever_dark_gold/idle/
+    - assets/sprites/husky_black_white/running/
+    - assets/sprites/husky_black_white/idle/
+    - assets/sprites/husky_brown_white/running/
+    - assets/sprites/husky_brown_white/idle/
+    - assets/sprites/husky_pure_white/running/
+    - assets/sprites/husky_pure_white/idle/
+    - assets/sprites/greyhound_black/running/
+    - assets/sprites/greyhound_black/idle/
+    - assets/sprites/greyhound_white/running/
+    - assets/sprites/greyhound_white/idle/
+    # 추후 추가 예정 (크레딧 충전 후):
+    # golden_retriever_cream, greyhound_brindle/fawn
+    # corgi_sable_white/tricolor, border_collie_brown_white/blue_merle
+    # dalmatian_brown_spots, beagle_red_white/lemon_white, pug_black
     - assets/sprites/husky/running/
     - assets/sprites/husky/idle/
     - assets/sprites/greyhound/running/

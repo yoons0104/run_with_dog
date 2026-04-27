@@ -68,7 +68,8 @@ class _ShopScreenState extends State<ShopScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final idleFrames = BreedAssets.idleFrames(_profile.breed);
+    final colorId = BreedAssets.toColorId(_profile.breed, _profile.color);
+    final idleFrames = BreedAssets.idleFrames(_profile.breed, colorId: colorId);
 
     return Scaffold(
       backgroundColor: _kBg,

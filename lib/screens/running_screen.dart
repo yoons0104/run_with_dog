@@ -69,10 +69,12 @@ class _RunningScreenState extends State<RunningScreen> {
   String? _kmAlertMsg;
   Timer? _kmAlertTimer;
 
+  late final String? _colorId =
+      BreedAssets.toColorId(widget.profile.breed, widget.profile.color);
   late final List<String> _runningFrames =
-      BreedAssets.runningFrames(widget.profile.breed);
+      BreedAssets.runningFrames(widget.profile.breed, colorId: _colorId);
   late final List<String> _idleFrames =
-      BreedAssets.idleFrames(widget.profile.breed);
+      BreedAssets.idleFrames(widget.profile.breed, colorId: _colorId);
 
   @override
   void initState() {
